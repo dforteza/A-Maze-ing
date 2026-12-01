@@ -12,8 +12,10 @@ Equipo: **dforteza**, **bedo-car**
   - Con pila explícita, no con recursión: Python corta en ~1000 llamadas y un 50x50 tiene 2500 celdas.
   - Las celdas del "42" se marcan como visitadas antes de empezar: el DFS nunca entra.
   - Modo Pac-Man (`PERFECT=False`): sobre el laberinto perfecto, braiding = abrir los callejones sin salida para crear bucles, sin tocar borde ni "42" y sin crear zonas abiertas de 3x3.
-- Visualización: MLX.
+- Visualización: MLX (wheel en `libs/`).
 - Licencia: MIT.
+- Regenerar → reescribir fichero de salida.
+- Git: una rama por persona; merge a `main` al final de cada fase.
 
 ## Config
 
@@ -57,6 +59,7 @@ A-Maze-ing/
 │   └── generator.py
 ├── pyproject.toml      # bedo-car
 ├── mazegen-1.0.0-py3-none-any.whl
+├── libs/mlx-2.2-py3-none-any.whl
 └── Makefile  README.md  LICENSE.md  .gitignore
 ```
 
@@ -100,6 +103,12 @@ Validación:
 - `config_parser`: formato, límites, ENTRY ≠ EXIT.
 - Generador: ENTRY/EXIT dentro del "42", tamaño insuficiente.
 
-## Pendiente
+## Fases
 
-- ¿Reescribir el fichero de salida al regenerar?
+| Fase | bedo-car | dforteza |
+|---|---|---|
+| 1 | cuadrícula + DFS perfecto + `solve()` | config + escritor + main sin pantalla (con `MazeGenerator` falso) |
+| ↳ merge | main genera y escribe → `maze_analyzer.py` | |
+| 2 | "42" + braiding | MLX: dibujo estático |
+| 3 | `pyproject.toml` + `.whl` + doc | menú + Makefile + README |
+| 4 | bonus: 0 callejones | repaso, lint, defensa |
