@@ -59,6 +59,7 @@ class Config(BaseModel):
             ConfigError: If a line is malformed or a key is repeated.
         """
         data : dict[str, Any] = {}
+
         try:
             with open(file=path, mode="r", encoding="utf-8") as f:
                 for l_number, l in enumerate(f, start=1):

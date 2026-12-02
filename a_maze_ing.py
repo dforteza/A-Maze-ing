@@ -2,6 +2,8 @@ import sys
 import argparse
 from config_parser import Config
 from errors import MazeError
+from fake_generator import MazeGenerator
+from output_writer import write_otp
 
 def parse() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -17,12 +19,20 @@ def a_maze_ing() -> None:
     try:
         args = parse()
         config = Config.from_file(path=args.config_file)
-
-        # seed = config.get("SEED")
-        # gen = MazeGenerator()
-        # gen.generate(seed)
-        # path = gen.solve()
-        # write_otp(path)
+        seed = config.seed
+        
+        gen = MazeGenerator(width=config.width,
+                            height=config.height,
+                            entry=config.entry,
+                            exit=config.exit,
+                            perfect=config.perfect)
+        gen.generate(seed)
+        path = gen.solve()
+        write_otp(grid=gen.grid,
+                  entry=config.entry,
+                  exit=config.exit,
+                  output_file=config.output_file,
+                  path=path)
     except MazeError as e:
         print(e, file=sys.stderr)
         sys.exit(1)
