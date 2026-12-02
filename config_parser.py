@@ -1,7 +1,8 @@
 """Read and validate the maze configuration file."""
 
-from pydantic import BaseModel, Field, ConfigDict, model_validator
+from pydantic import BaseModel, Field, ConfigDict, model_validator, ValidationError
 from typing import Any
+from errors import ConfigError
 
 class Config(BaseModel):
     """Maze configuration loaded from a KEY=VALUE file.
@@ -55,27 +56,35 @@ class Config(BaseModel):
             path: Path to the configuration file.
 
         Raises:
-            OSError: If the file cannot be opened or read.
-            ValueError: If a line is malformed or a key is repeated.
-            ValidationError: If a value breaks the Config rules.
+            ConfigError: If a line is malformed or a key is repeated.
         """
         data : dict[str, Any] = {}
-
-        with open(file=path, mode="r", encoding="utf-8") as f:
-            for l_number, l in enumerate(f, start=1):
-                l = l.strip()
-                if l == "" or l.startswith("#"):
-                    continue
-                if "=" not in l:
-                    raise ValueError(f"line {l_number}: expected "
-                                     f"KEY=VALUE, got '{l}'")
-                k, v = l.split("=", maxsplit=1)
-                k = k.strip().lower()
-                if k == "":
-                    raise ValueError(f"line {l_number}: missing key")
-                if k in data:
-                    raise ValueError(f"line {l_number}: duplicate key "
-                                     f"'{k.upper()}'")
-                
-                data[k] = v.strip()
-        return (cls(**data))
+        try:
+            with open(file=path, mode="r", encoding="utf-8") as f:
+                for l_number, l in enumerate(f, start=1):
+                    l = l.strip()
+                    if l == "" or l.startswith("#"):
+                        continue
+                    if "=" not in l:
+                        raise ConfigError(f"line {l_number}: expected "
+                                        f"KEY=VALUE, got '{l}'")
+                    k, v = l.split("=", maxsplit=1)
+                    k = k.strip().lower()
+                    if k == "":
+                        raise ConfigError(f"line {l_number}: missing key")
+                    if k in data:
+                        raise ConfigError(f"line {l_number}: duplicate key "
+                                        f"'{k.upper()}'")
+                    data[k] = v.strip()
+                return (cls(**data))
+        except OSError as e:
+            raise ConfigError(f'{e.filename} - {e.strerror}') from e
+        except ValidationError as e:
+            error : list = []
+            for x in e.errors():
+                if x["loc"]:
+                    s = f"{x["loc"][0]}: {x["msg"]} (got '{x["input"]}')"
+                    error.append(s)
+                else:
+                    error.append(x["msg"])
+            raise ConfigError("\n  " + "\n  ".join(error)) from e

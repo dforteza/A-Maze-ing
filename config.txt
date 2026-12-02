@@ -1,5 +1,5 @@
 # A-Maze-ing default configuration
-WIDTH=20
+WIDTH=abc
 HEIGHT=15
 ENTRY=0,0
 EXIT=19,14

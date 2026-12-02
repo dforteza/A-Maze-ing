@@ -1,4 +1,7 @@
+import sys
 import argparse
+from config_parser import Config
+from errors import MazeError
 
 def parse() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -11,17 +14,18 @@ def parse() -> argparse.Namespace:
    
 
 def a_maze_ing() -> None:
-    # try:
+    try:
         args = parse()
-        config = config_parser(args.config)
+        config = Config.from_file(path=args.config_file)
 
-    #     seed = config.get("SEED")
-    #     gen = MazeGenerator()
-    #     gen.generate(seed)
-    #     path = gen.solve()
-    #     write_otp(path)
-    # except Exception as e:
-    #     print(e)
+        # seed = config.get("SEED")
+        # gen = MazeGenerator()
+        # gen.generate(seed)
+        # path = gen.solve()
+        # write_otp(path)
+    except MazeError as e:
+        print(e, file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
