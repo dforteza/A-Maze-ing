@@ -4,6 +4,7 @@ from config_parser import Config
 from errors import MazeError
 from fake_generator import MazeGenerator
 from output_writer import write_otp
+from display import Display
 
 def parse() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -33,6 +34,7 @@ def a_maze_ing() -> None:
                   exit=config.exit,
                   output_file=config.output_file,
                   path=path)
+        Display(gen, config.entry, config.exit).run()
     except MazeError as e:
         print(e, file=sys.stderr)
         sys.exit(1)
