@@ -6,6 +6,8 @@ from typing import Final
 CLOSE_EVENT : Final = 33
 WHITE : Final = 0xFFFFFFFF
 GREEN : Final= 0xFF00FF00
+RED : Final = 0xFFFF0000
+BLUE : Final = 0xFF0000FF
 CELL : Final= 20
 BYTES_PER_PIXEL : Final = 4
 
@@ -113,6 +115,8 @@ class Display():
     def run(self):
         # 6. pintar (primero el camino: los muros quedan encima)
         self.draw_path(GREEN)
+        self.fill_cell(self.entry[0], self.entry[1], RED)
+        self.fill_cell(self.exit[0], self.exit[1], BLUE)
         self.draw_maze(WHITE)
         # 7. mostrar
         self.m.mlx_put_image_to_window(self.mlx_ptr, self.win_ptr,
@@ -125,4 +129,4 @@ if __name__ == "__main__":
     gen = MazeGenerator(width=10, height=5, entry=(0, 0), exit=(9, 4),
                         perfect=True)
     gen.generate(42)
-    Display(gen).run()
+    Display(gen, gen.entry, gen.exit).run()
