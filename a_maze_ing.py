@@ -34,7 +34,7 @@ def a_maze_ing() -> None:
                   exit=config.exit,
                   output_file=config.output_file,
                   path=path)
-        Display(gen, config.entry, config.exit).run()
+        Display(gen, config.entry, config.exit, config.output_file).run()
     except MazeError as e:
         print(e, file=sys.stderr)
         sys.exit(1)
