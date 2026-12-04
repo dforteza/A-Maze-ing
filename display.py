@@ -181,6 +181,13 @@ class Display():
         # 7. mostrar
         self.m.mlx_put_image_to_window(self.mlx_ptr, self.win_ptr,
                                        self.img, 0, 0)
+        self.draw_menu()
+
+    def draw_menu(self):
+        # texto en la ventana (no en la imagen): va después de put_image
+        self.m.mlx_string_put(self.mlx_ptr, self.win_ptr, 10,
+                              self.height + 10, Color.WHITE.value,
+                              "R: regen   P: path   C: color   ESC: quit")
 
     def run(self):
         self.redraw()
